@@ -6,6 +6,19 @@ from numba import uint8
 
 @njit
 def get_ao(local_pos, world_pos, world_voxels, plane):
+    """
+    Calcula el Ambient Occlusion (AO) para un voxel en función de sus vecinos inmediatos.
+    El cálculo varía según el plano de la cara (X, Y o Z).
+
+    Args:
+        local_pos (tuple[int, int, int]): Posición local del voxel dentro del chunk.
+        world_pos (tuple[int, int, int]): Posición global del voxel en el mundo.
+        world_voxels (np.array): Arreglo completo de voxeles del mundo.
+        plane (str): Plano sobre el cual se calcula el AO ('X', 'Y' o 'Z').
+
+    Returns:
+        tuple[int, int, int, int]: Cuatro valores de AO correspondientes a los vértices de la cara.
+    """
     x, y, z = local_pos
     wx, wy, wz = world_pos
 
@@ -45,6 +58,19 @@ def get_ao(local_pos, world_pos, world_voxels, plane):
 
 @njit
 def pack_data(x, y, z, voxel_id, face_id, ao_id, flip_id):
+    """
+    Empaqueta los datos de un vértice en un solo entero de 32 bits usando bit shifting.
+
+    Args:
+        x, y, z (int): Posición local del vértice dentro del voxel.
+        voxel_id (int): ID del tipo de voxel.
+        face_id (int): Identificador de la cara del cubo (0–5).
+        ao_id (int): Valor de ambient occlusion para ese vértice.
+        flip_id (int): Indica si la cara debe ser triangulada invertida.
+
+    Returns:
+        int: Valor entero empaquetado con toda la información del vértice.
+    """
     # x: 6bit  y: 6bit  z: 6bit  voxel_id: 8bit  face_id: 3bit  ao_id: 2bit  flip_id: 1bit
     a, b, c, d, e, f, g = x, y, z, voxel_id, face_id, ao_id, flip_id
 
@@ -68,6 +94,15 @@ def pack_data(x, y, z, voxel_id, face_id, ao_id, flip_id):
 
 @njit
 def get_chunk_index(world_voxel_pos):
+    """
+    Obtiene el índice del chunk al que pertenece un voxel dado su posición global.
+
+    Args:
+        world_voxel_pos (tuple[int, int, int]): Posición global del voxel.
+
+    Returns:
+        int: Índice del chunk, o -1 si está fuera de los límites.
+    """
     wx, wy, wz = world_voxel_pos
     cx = wx // CHUNK_SIZE
     cy = wy // CHUNK_SIZE
@@ -81,6 +116,17 @@ def get_chunk_index(world_voxel_pos):
 
 @njit
 def is_void(local_voxel_pos, world_voxel_pos, world_voxels):
+    """
+    Determina si un voxel es vacío (0) en la posición dada.
+
+    Args:
+        local_voxel_pos (tuple[int,int,int]): Posición local dentro del chunk.
+        world_voxel_pos (tuple[int,int,int]): Posición global del voxel.
+        world_voxels (np.array): Arreglo con todos los voxeles del mundo.
+
+    Returns:
+        bool: True si es vacío, False si es sólido.
+    """
     chunk_index = get_chunk_index(world_voxel_pos)
     if chunk_index == -1:
         return False
@@ -96,6 +142,17 @@ def is_void(local_voxel_pos, world_voxel_pos, world_voxels):
 
 @njit
 def add_data(vertex_data, index, *vertices):
+    """
+    Inserta los vértices proporcionados en el arreglo vertex_data a partir de un índice.
+
+    Args:
+        vertex_data (np.array): Arreglo donde se almacenan los vértices.
+        index (int): Índice inicial donde escribir.
+        *vertices (int): Vértices ya empaquetados.
+
+    Returns:
+        int: Nuevo índice después de escribir todos los vértices.
+    """
     for vertex in vertices:
         vertex_data[index] = vertex
         index += 1
@@ -104,6 +161,19 @@ def add_data(vertex_data, index, *vertices):
 
 @njit
 def build_chunk_mesh(chunk_voxels, format_size, chunk_pos, world_voxels):
+    """
+    Construye los datos de malla para un chunk completo.
+    Genera los triángulos visibles, aplica Ambient Occlusion y empaca cada vértice.
+
+    Args:
+        chunk_voxels (np.array): Arreglo de voxeles locales del chunk.
+        format_size (int): Tamaño del formato de vértices.
+        chunk_pos (tuple[int,int,int]): Posición del chunk en el mundo.
+        world_voxels (np.array): Arreglo de voxeles de todo el mundo.
+
+    Returns:
+        np.array: Arreglo final con todos los vértices empaquetados listos para renderizado.
+    """
     vertex_data = np.empty(CHUNK_VOL * 18 * format_size, dtype='uint32')
     index = 0
 
