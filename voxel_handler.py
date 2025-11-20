@@ -5,7 +5,19 @@ from meshes.chunk_mesh_builder import get_chunk_index
 
 
 class VoxelHandler:
+    """
+    Gestiona todas las interacciones con los voxels del mundo:
+    selección mediante ray casting, adición, eliminación y actualización
+    de mallas en chunks afectados por cambios.
+    """
     def __init__(self, world):
+        """
+        Inicializa referencias al mundo, los chunks y variables necesarias
+        para almacenar los resultados del ray casting y el modo de interacción.
+
+        Parámetros:
+            world: Instancia del mundo que contiene los chunks y la referencia App.
+        """
         self.app = world.app
         self.chunks = world.chunks
 
@@ -21,6 +33,10 @@ class VoxelHandler:
         self.new_voxel_id = DIRT
 
     def add_voxel(self):
+        """
+        Añade un voxel en la posición indicada por la normal,
+        siempre que el espacio esté vacío. Reconstruye la malla del chunk afectado.
+        """
         if self.voxel_id:
             # check voxel id along normal
             result = self.get_voxel_id(self.voxel_world_pos + self.voxel_normal)
@@ -36,11 +52,22 @@ class VoxelHandler:
                     chunk.is_empty = False
 
     def rebuild_adj_chunk(self, adj_voxel_pos):
+        """
+        Reconstruye el chunk adyacente si la posición corresponde
+        a otro chunk válido.
+
+        Parámetros:
+            adj_voxel_pos: Posición del voxel en coordenadas del mundo.
+        """
         index = get_chunk_index(adj_voxel_pos)
         if index != -1:
             self.chunks[index].mesh.rebuild()
 
     def rebuild_adjacent_chunks(self):
+        """
+        Reconstruye los chunks vecinos cuando se elimina un voxel
+        en los bordes del chunk actual.
+        """
         lx, ly, lz = self.voxel_local_pos
         wx, wy, wz = self.voxel_world_pos
 
@@ -60,6 +87,10 @@ class VoxelHandler:
             self.rebuild_adj_chunk((wx, wy, wz + 1))
 
     def remove_voxel(self):
+        """
+        Elimina el voxel seleccionado y reconstruye el chunk actual
+        y los chunks adyacentes si corresponde.
+        """
         if self.voxel_id:
             self.chunk.voxels[self.voxel_index] = 0
 
@@ -67,18 +98,43 @@ class VoxelHandler:
             self.rebuild_adjacent_chunks()
 
     def set_voxel(self):
+        """
+        Ejecuta la acción actual de interacción:
+        - 0 → eliminar voxel
+        - 1 → añadir voxel
+        """
         if self.interaction_mode:
             self.add_voxel()
         else:
             self.remove_voxel()
 
     def switch_mode(self):
+        """
+        Cambia entre modo agregar y modo eliminar voxel.
+        """
         self.interaction_mode = not self.interaction_mode
 
     def update(self):
+        """
+        Actualiza el estado del manejador realizando ray casting
+        desde la posición del jugador.
+        """
         self.ray_cast()
 
     def ray_cast(self):
+        """
+        Realiza un ray casting desde la cámara del jugador hacia adelante
+        para detectar el primer voxel sólido en la trayectoria.
+        Guarda información sobre:
+        - ID del voxel
+        - índice en el arreglo
+        - posición local y global
+        - normal de impacto
+
+        Retorna:
+            True si se detecta algún voxel,
+            False en caso contrario.
+        """
         # start point
         x1, y1, z1 = self.app.player.position
         # end point
@@ -137,6 +193,17 @@ class VoxelHandler:
         return False
 
     def get_voxel_id(self, voxel_world_pos):
+        """
+        Obtiene la información del voxel ubicado en una posición del mundo.
+        Devuelve:
+            - voxel_id: ID numérico del tipo de voxel
+            - voxel_index: índice dentro del arreglo del chunk
+            - voxel_local_pos: posición local dentro del chunk
+            - chunk: referencia al chunk que contiene el voxel
+
+        Parámetros:
+            voxel_world_pos: Posición del voxel en coordenadas del mundo.
+        """
         cx, cy, cz = chunk_pos = voxel_world_pos / CHUNK_SIZE
 
         if 0 <= cx < WORLD_W and 0 <= cy < WORLD_H and 0 <= cz < WORLD_D:
