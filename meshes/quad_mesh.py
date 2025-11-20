@@ -5,7 +5,26 @@ from meshes.base_mesh import BaseMesh
 
 
 class QuadMesh(BaseMesh):
+    """Mesh para representar un quad (generalmente utilizado para superficies planas
+    como agua). Construye un VAO con coordenadas de textura y posiciones de vértices
+    en formato compacto.
+    """
+
     def __init__(self, app):
+        """
+        Inicializa el mesh del quad.
+
+        Parámetros:
+            app: Instancia principal de la aplicación, que provee el contexto gráfico
+                 y los programas de shaders necesarios.
+
+        Atributos configurados:
+            ctx: contexto de render.
+            program: shader utilizado para renderizar el agua.
+            vbo_format: formato del buffer de vértices (coordenadas de textura + posición).
+            attrs: nombres de los atributos utilizados por el shader.
+            vao: Vertex Array Object generado automáticamente.
+        """
         super().__init__()
         self.app = app
 
@@ -16,6 +35,17 @@ class QuadMesh(BaseMesh):
         self.vao = self.get_vao()
 
     def get_vertex_data(self):
+        """
+        Genera los datos de vértices del quad.
+
+        El quad está formado por dos triángulos que cubren un área 1x1 en el eje XZ.
+        Se crean los vértices y las coordenadas de textura correspondientes, y luego
+        se combinan en un único arreglo final.
+
+        Returns:
+            np.ndarray: Arreglo con coordenadas de textura y posiciones de vértices,
+                        listo para cargar al VBO.
+        """
         vertices = np.array([
             (0, 0, 0), (1, 0, 1), (1, 0, 0),
             (0, 0, 0), (0, 0, 1), (1, 0, 1)
