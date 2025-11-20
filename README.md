@@ -77,11 +77,11 @@ RENDER_DISTANCE = 8
 
 ## 📸 Screenshots
 
-```markdown
 ![Terrain](screenshots/terrain.png)
 ![Clouds](screenshots/clouds.png)
-![Voxel Interaction](screenshots/voxel_interaction.png)
-```
+![Caves](screenshots/caves.png)
+![Voxel Interaction Build](screenshots/voxel_interaction_build.png)
+![Voxel Interaction Destroy](screenshots/voxel_interaction_destroy.png)
 
 ---
 
@@ -129,11 +129,11 @@ RENDER_DISTANCE = 8
 │   │   └── water.frag
 │   │
 │   └── vertexes/
-│       ├── chunk.frag
-│       ├── clouds.frag
-│       ├── quad.frag
-│       ├── voxel_marker.frag
-│       └── water.frag
+│       ├── chunk.vert
+│       ├── clouds.vert
+│       ├── quad.vert
+│       ├── voxel_marker.vert
+│       └── water.vert
 │
 └── main.py
 ```
