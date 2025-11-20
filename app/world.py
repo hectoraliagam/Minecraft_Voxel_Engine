@@ -1,8 +1,8 @@
 # world.py
 
-from settings import *
-from world_objects.chunk import Chunk
-from voxel_handler import VoxelHandler
+from app.settings import *
+from app.world_objects.chunk import Chunk
+from app.voxel_handler import VoxelHandler
 
 
 class World:

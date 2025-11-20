@@ -1,9 +1,9 @@
 # world_objects/chunk.py
 
-from settings import *
-from meshes.chunk_mesh import ChunkMesh
+from app.settings import *
+from app.meshes.chunk_mesh import ChunkMesh
 import random
-from terrain_gen import *
+from app.terrain_gen import *
 
 
 class Chunk:

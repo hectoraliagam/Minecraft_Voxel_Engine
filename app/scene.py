@@ -1,11 +1,11 @@
 # scene.py
 
-from settings import *
+from app.settings import *
 import moderngl as mgl
-from world import World
-from world_objects.voxel_marker import VoxelMarker
-from world_objects.water import Water
-from world_objects.clouds import Clouds
+from app.world import World
+from app.world_objects.voxel_marker import VoxelMarker
+from app.world_objects.water import Water
+from app.world_objects.clouds import Clouds
 
 
 class Scene:

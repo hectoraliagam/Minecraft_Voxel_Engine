@@ -1,7 +1,7 @@
 # world_objects/water.py
 
-from meshes.quad_mesh import QuadMesh
-from settings import *
+from app.meshes.quad_mesh import QuadMesh
+from app.settings import *
 
 
 class Water:

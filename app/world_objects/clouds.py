@@ -1,7 +1,7 @@
 # world_objects/clouds.py
 
-from settings import *
-from meshes.cloud_mesh import CloudMesh
+from app.settings import *
+from app.meshes.cloud_mesh import CloudMesh
 
 
 class Clouds:

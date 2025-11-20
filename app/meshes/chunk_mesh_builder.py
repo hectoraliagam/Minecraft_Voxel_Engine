@@ -1,6 +1,6 @@
 # meshes/chunk_mesh_builder.py
 
-from settings import *
+from app.settings import *
 from numba import uint8
 
 

@@ -1,7 +1,7 @@
 # world_objects/voxel_marker.py
 
-from settings import *
-from meshes.cube_mesh import CubeMesh
+from app.settings import *
+from app.meshes.cube_mesh import CubeMesh
 
 
 class VoxelMarker:

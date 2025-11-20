@@ -1,6 +1,6 @@
 # frustum.py
 
-from settings import *
+from app.settings import *
 
 
 class Frustum:

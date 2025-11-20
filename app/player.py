@@ -1,8 +1,8 @@
 # player.py
 
 import pygame as pg
-from camera import Camera
-from settings import *
+from app.camera import Camera
+from app.settings import *
 
 
 class Player(Camera):

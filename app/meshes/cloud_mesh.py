@@ -1,8 +1,8 @@
 # meshes/cloud_mesh.py
 
-from settings import *
-from meshes.base_mesh import BaseMesh
-from noise import *
+from app.settings import *
+from app.meshes.base_mesh import BaseMesh
+from app.noise import *
 
 
 class CloudMesh(BaseMesh):

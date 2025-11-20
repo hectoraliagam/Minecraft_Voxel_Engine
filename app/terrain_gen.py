@@ -1,8 +1,8 @@
 # terrain_gen.py
 
-from noise import noise2, noise3
+from app.noise import noise2, noise3
 from random import random
-from settings import *
+from app.settings import *
 
 
 @njit

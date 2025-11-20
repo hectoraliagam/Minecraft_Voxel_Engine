@@ -1,6 +1,6 @@
 # shader_program.py
 
-from settings import *
+from app.settings import *
 
 
 class ShaderProgram:

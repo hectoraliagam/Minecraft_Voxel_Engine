@@ -1,7 +1,7 @@
 # meshes/cube_mesh.py
 
-from settings import *
-from meshes.base_mesh import BaseMesh
+from app.settings import *
+from app.meshes.base_mesh import BaseMesh
 
 
 class CubeMesh(BaseMesh):

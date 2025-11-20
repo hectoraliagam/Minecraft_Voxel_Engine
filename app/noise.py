@@ -1,6 +1,6 @@
 # noise.py
 
-from settings import SEED
+from app.settings import SEED
 from numba import njit
 from opensimplex.internals import _noise2, _noise3, _init
 

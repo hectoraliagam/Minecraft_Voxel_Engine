@@ -1,7 +1,7 @@
 # meshes/chunk_mesh.py
 
-from meshes.base_mesh import BaseMesh
-from meshes.chunk_mesh_builder import build_chunk_mesh
+from app.meshes.base_mesh import BaseMesh
+from app.meshes.chunk_mesh_builder import build_chunk_mesh
 
 
 class ChunkMesh(BaseMesh):

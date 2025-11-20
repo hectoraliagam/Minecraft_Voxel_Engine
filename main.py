@@ -1,13 +1,13 @@
 # main.py
 
-from settings import *
+from app.settings import *
 import moderngl as mgl
 import pygame as pg
 import sys
-from shader_program import ShaderProgram
-from scene import Scene
-from player import Player
-from textures import Textures
+from app.shader_program import ShaderProgram
+from app.scene import Scene
+from app.player import Player
+from app.textures import Textures
 
 
 class VoxelEngine:

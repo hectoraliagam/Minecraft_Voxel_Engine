@@ -1,7 +1,7 @@
 # camera.py
 
-from settings import *
-from frustum import Frustum
+from app.settings import *
+from app.frustum import Frustum
 
 
 class Camera:
