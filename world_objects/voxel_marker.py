@@ -1,3 +1,5 @@
+# world_objects/voxel_marker.py
+
 from settings import *
 from meshes.cube_mesh import CubeMesh
 

@@ -1,3 +1,5 @@
+# world_objects/water.py
+
 from meshes.quad_mesh import QuadMesh
 from settings import *
 
