@@ -6,17 +6,27 @@ from settings import *
 
 
 class Player(Camera):
+    """
+    Representa al jugador dentro del mundo voxel. Extiende la funcionalidad de la cámara
+    añadiendo controles de movimiento, interacción con el mouse y manipulación de voxeles.
+    """
+
     def __init__(self, app, position=PLAYER_POS, yaw=-90, pitch=0):
+        """Inicializa al jugador con referencia a la aplicación y la cámara base."""
         self.app = app
         super().__init__(position, yaw, pitch)
 
     def update(self):
+        """Actualiza controles de teclado, mouse y la lógica de la cámara."""
         self.keyboard_control()
         self.mouse_control()
         super().update()
 
     def handle_event(self, event):
-        # adding and removing voxels with clicks
+        """
+        Gestiona eventos del mouse para añadir o remover voxeles
+        mediante clic izquierdo o derecho.
+        """
         if event.type == pg.MOUSEBUTTONDOWN:
             voxel_handler = self.app.scene.world.voxel_handler
             if event.button == 1:
@@ -25,6 +35,7 @@ class Player(Camera):
                 voxel_handler.switch_mode()
 
     def mouse_control(self):
+        """Actualiza la rotación de la cámara según el movimiento del mouse."""
         mouse_dx, mouse_dy = pg.mouse.get_rel()
         if mouse_dx:
             self.rotate_yaw(delta_x=mouse_dx * MOUSE_SENSITIVITY)
@@ -32,6 +43,7 @@ class Player(Camera):
             self.rotate_pitch(delta_y=mouse_dy * MOUSE_SENSITIVITY)
 
     def keyboard_control(self):
+        """Procesa las teclas presionadas para mover al jugador en el mundo."""
         key_state = pg.key.get_pressed()
         vel = PLAYER_SPEED * self.app.delta_time
         if key_state[pg.K_w]:
