@@ -1,5 +1,11 @@
 # settings.py
 
+"""
+Configuraciones globales del motor voxel: parámetros de OpenGL, resolución,
+generación del mundo, cámara, jugador, niveles de terreno, agua, nubes y más.
+Todas estas constantes sirven como referencia para otros módulos del proyecto.
+"""
+
 from numba import njit
 import numpy as np
 import glm
