@@ -7,6 +7,17 @@ from settings import *
 
 @njit
 def get_height(x, z):
+    """
+    Calcula la altura del terreno en las coordenadas (x, z) usando ruido fractal
+    y una máscara de isla para limitar el terreno a una zona circular.
+
+    Parámetros:
+        x (int | float): Coordenada X del punto.
+        z (int | float): Coordenada Z del punto.
+
+    Retorna:
+        int: Altura del terreno en la posición dada.
+    """
     # island mask
     island = 1 / (pow(0.0025 * math.hypot(x - CENTER_XZ, z - CENTER_XZ), 20) + 0.0001)
     island = min(island, 1)
@@ -28,7 +39,7 @@ def get_height(x, z):
     height += noise2(x * f4, z * f4) * a4 + a4
     height += noise2(x * f8, z * f8) * a8 - a8
 
-    height = max(height,  noise2(x * f8, z * f8) + 2)
+    height = max(height, noise2(x * f8, z * f8) + 2)
     height *= island
 
     return int(height)
@@ -36,11 +47,31 @@ def get_height(x, z):
 
 @njit
 def get_index(x, y, z):
+    """
+    Convierte coordenadas locales (x, y, z) de un chunk en un índice lineal
+    dentro del arreglo de voxels.
+
+    Parámetros:
+        x, y, z (int): Coordenadas del voxel en el chunk.
+
+    Retorna:
+        int: Índice lineal correspondiente.
+    """
     return x + CHUNK_SIZE * z + CHUNK_AREA * y
 
 
 @njit
 def set_voxel_id(voxels, x, y, z, wx, wy, wz, world_height):
+    """
+    Determina y asigna el ID del voxel según su altura, tipo de terreno y reglas
+    de generación (caves, nieve, piedra, arena, etc.). También puede colocar árboles.
+
+    Parámetros:
+        voxels (array): Arreglo lineal de IDs de voxels.
+        x, y, z (int): Coordenadas dentro del chunk.
+        wx, wy, wz (int): Coordenadas globales en el mundo.
+        world_height (int): Altura del terreno en esa posición.
+    """
     voxel_id = 0
 
     if wy < world_height - 1:
@@ -79,6 +110,16 @@ def set_voxel_id(voxels, x, y, z, wx, wy, wz, world_height):
 
 @njit
 def place_tree(voxels, x, y, z, voxel_id):
+    """
+    Intenta colocar un árbol en la posición dada si se cumplen las condiciones:
+    terreno de tipo césped, probabilidad aleatoria, espacio suficiente y límites
+    del chunk. Coloca tronco, hojas y estructura superior.
+
+    Parámetros:
+        voxels (array): Arreglo lineal de voxels.
+        x, y, z (int): Coordenadas del posible árbol.
+        voxel_id (int): ID actual del voxel (debe ser GRASS).
+    """
     rnd = random()
     if voxel_id != GRASS or rnd > TREE_PROBABILITY:
         return None
