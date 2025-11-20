@@ -5,7 +5,22 @@ import moderngl as mgl
 
 
 class Textures:
+    """
+    Gestiona y carga las texturas utilizadas por la aplicación.  
+    Inicializa las texturas principales, incluyendo texturas simples y
+    texturas en arreglo (texture arrays), y las asigna a unidades de textura
+    específicas para ser usadas por los shaders.
+    """
     def __init__(self, app):
+        """
+        Inicializa el sistema de texturas y carga:
+        - texture_0: textura base (frame)
+        - texture_1: textura del agua
+        - texture_array_0: arreglo de texturas para bloques/voxels
+
+        Parámetros:
+            app: Instancia principal de la aplicación que contiene el contexto OpenGL.
+        """
         self.app = app
         self.ctx = app.ctx
 
@@ -20,6 +35,18 @@ class Textures:
         self.texture_1.use(location=2)
 
     def load(self, file_name, is_tex_array=False):
+        """
+        Carga una imagen desde 'assets/' como textura.  
+        Si is_tex_array=True, divide la imagen en capas para crear un
+        texture array adecuado para múltiples materiales o voxels.
+
+        Parámetros:
+            file_name (str): Nombre del archivo dentro de la carpeta assets/.
+            is_tex_array (bool): Indica si la textura debe ser tratada como un arreglo.
+
+        Retorna:
+            moderngl.Texture | moderngl.TextureArray: La textura creada lista para usar.
+        """
         texture = pg.image.load(f'assets/{file_name}')
         texture = pg.transform.flip(texture, flip_x=True, flip_y=False)
 
