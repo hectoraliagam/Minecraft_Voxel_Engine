@@ -61,10 +61,10 @@ class ShaderProgram:
         Carga y compila un programa de shader basado en su nombre.
         Retorna un objeto program listo para usar.
         """
-        with open(f'shaders/{shader_name}.vert') as file:
+        with open(f'shaders/vertexes/{shader_name}.vert') as file:
             vertex_shader = file.read()
 
-        with open(f'shaders/{shader_name}.frag') as file:
+        with open(f'shaders/fragments/{shader_name}.frag') as file:
             fragment_shader = file.read()
 
         program = self.ctx.program(vertex_shader=vertex_shader, fragment_shader=fragment_shader)
